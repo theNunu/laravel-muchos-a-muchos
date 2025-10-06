@@ -10,19 +10,17 @@ class OptionController extends Controller
 {
     protected $optionService;
 
-    public function __construct(OptionService $opcionService)
+    public function __construct(OptionService $optionService)
     {
-        $this->optionService = $opcionService;
+        $this->optionService = $optionService;
     }
 
-    public function anything(){
-        return "waaaazaaa";
-    }
+    // public function anything(){
+    //     return "waaaazaaa";
+    // }
 
     public function index()
     {
-
-        dd('controller de options');
         $options = $this->optionService->getAllOptions();
 
         return response()->json([
@@ -38,9 +36,11 @@ class OptionController extends Controller
 
         $opcion = $this->optionService->createOption($validated);
 
+        $optionDatos =   " nombre: {$opcion['name']} - creado el : {$opcion['created_at']}";
+
         return response()->json([
             'message' => 'Opción creada correctamente',
-            'data' => $opcion
+            'data' => $optionDatos
         ], 201);
     }
 }

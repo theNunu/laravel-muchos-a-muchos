@@ -14,8 +14,25 @@ class RoleService
         $this->roleRepository = $roleRepository;
     }
 
+    public function getAllRoles(){
+        return $this->roleRepository->all();
+    }
+
+
+    public function getRolesWithOptions(){
+        return $this->roleRepository->allRolesWithOptions();
+    }
+
+    public function createRole(array $data){
+
+        return $this->roleRepository->create($data);
+
+    }
+
     public function assignOptionToRole($rol_id, $option_id)
     {
+        // dd('asignar opciones a roles');
         return $this->roleRepository->assingOptionsToRoles($rol_id, $option_id);
+        
     }
 }

@@ -15,6 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('role_id')->constrained()->onDelete('cascade');
             $table->foreignId('option_id')->constrained()->onDelete('cascade');
+
+            // $table->foreign('role_id')->references('id')->on('roles')->onDelete('cascade');
+            // $table->foreign('option_id')->references('id')->on('options')->onDelete('cascade');
+
             $table->timestamps();
         });
     }

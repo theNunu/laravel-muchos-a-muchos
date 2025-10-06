@@ -14,4 +14,9 @@ class Role extends Model
     {
         return $this->belongsToMany(Option::class, 'option_role'); //relacionar a model Option
     }
+
+    // public function options()
+    // {
+    //     return $this->belongsToMany(Option::class, 'option_role', 'option_id', 'role_id');
+    // }
 }
