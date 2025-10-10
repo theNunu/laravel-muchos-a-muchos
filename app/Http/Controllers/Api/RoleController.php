@@ -24,6 +24,14 @@ class RoleController extends Controller
         ]);
     }
 
+    public function show($id){
+        $role = $this->roleService->getRoleById($id);
+
+        return response()->json($role, 200);
+        // return "el show desde controller, el id es {$id}";
+
+    }
+
     public function indexRolesWithOptions()
     {
         $roles = $this->roleService->getRolesWithOptions();

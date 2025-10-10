@@ -18,6 +18,11 @@ class RoleService
         return $this->roleRepository->all();
     }
 
+        public function getRoleById($id)
+    {
+        return $this->roleRepository->findById($id);
+    }
+
 
     public function getRolesWithOptions(){
         return $this->roleRepository->allRolesWithOptions();
