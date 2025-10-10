@@ -35,7 +35,7 @@ class RoleRepository
         $rol = Role::findOrFail($rol_id);
 
         // Esto guarda en la tabla pivote
-        $rol->options()->syncWithoutDetaching([$opcion_id]);
+        $rol->options()->sync([$opcion_id]);
 
         // ⚠️ Aquí es importante recargar la relación para que venga en la respuesta
         return $rol->load('options');

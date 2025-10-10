@@ -12,7 +12,7 @@ Route::get('/anything', [OptionController::class, 'anything']);
 
 Route::get('/options', [OptionController::class, 'index']);
 Route::get('/roles', [RoleController::class, 'index']);
-Route::get('/roles/roles-with-options', [RoleController::class, 'indexRolesWithOptions']);
+Route::get('/roles/assign-option', [RoleController::class, 'indexRolesWithOptions']);
 
 Route::post('/options', [OptionController::class, 'store']);
 Route::post('/roles', [RoleController::class, 'store']);
