@@ -29,10 +29,10 @@ class RoleService
 
     }
 
-    public function assignOptionToRole($rol_id, $option_id)
+    public function assignOptionToRole($rol_id, array $options_id)
     {
         // dd('asignar opciones a roles');
-        return $this->roleRepository->assingOptionsToRoles($rol_id, $option_id);
+        return $this->roleRepository->assingOptionsToRoles($rol_id, $options_id);
         
     }
 }

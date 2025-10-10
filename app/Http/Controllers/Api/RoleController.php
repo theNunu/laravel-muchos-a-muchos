@@ -51,16 +51,26 @@ class RoleController extends Controller
 
     public function assignOption(Request $request)
     {
-
-        // dd('asignar opciones a roles');
+       //Valida los datos del request contra las reglas que especifiques.
         $validated = $request->validate([
             'role_id' => 'required|exists:roles,id',
-            'option_id' => 'required|exists:options,id'
+            // required =>la clave role_id debe existir en el request.
+            // exists:roles,id =>su valor debe existir en la tabla roles en la columna id.
+
+            // 'option_id' => 'required|exists:options,id'
+
+            'options_ids' => 'required|array',
+            //options_ids debe exitir ser un array
+            'options_ids.*' => 'exists:options,id',
+            /*Cada elemento del array options_ids (options_ids[0], options_ids[1], ...) 
+            debe existir en la tabla options en la columna id.
+            */
+            
         ]);
 
         $result = $this->roleService->assignOptionToRole(
             $validated['role_id'],
-            $validated['option_id']
+            $validated['options_ids']
         );
 
         return response()->json([
